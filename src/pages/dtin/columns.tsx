@@ -5,6 +5,7 @@ import type { DtinItem } from '@/types/dtin'
 import { createColumnHelper } from '@tanstack/react-table'
 import { DTIN_STATUS } from './status'
 import { CountryFlag } from '@/components/common/CountryFlag'
+import { formatDateTime } from '@/lib/format'
 
 const col = createColumnHelper<typeof gridFeatures, DtinItem>()
 
@@ -36,11 +37,14 @@ export const dtinColumns = col.columns([
   }),
   col.accessor('reqDt', {
     header: '입고 접수일',
+    cell: (info) => formatDateTime(info.getValue()),
   }),
   col.accessor('arvDt', {
     header: '창고 도착일',
+    cell: (info) => formatDateTime(info.getValue()),
   }),
   col.accessor('dataRegDt', {
     header: '입고 완료일',
+    cell: (info) => formatDateTime(info.getValue()),
   }),
 ])
