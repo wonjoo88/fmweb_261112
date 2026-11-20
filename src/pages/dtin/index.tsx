@@ -34,6 +34,7 @@ const TEST_OPTIONS = [
 export default function Dtin() {
   const [form, setForm] = useState(initial)
   const [selected, setSelected] = useState<DtinItem | null>(null)
+  const [fullSearch, setFullSearch] = useState(false)
 
   const set =
     <K extends keyof SearchForm>(key: K) =>
@@ -96,7 +97,13 @@ export default function Dtin() {
         />
       </SearchPanel>
 
-      <DataGrid data={DTIN_DUMMY} columns={dtinColumns} onRowClick={handleRowDetail} />
+      <DataGrid
+        data={DTIN_DUMMY}
+        columns={dtinColumns}
+        onRowClick={handleRowDetail}
+        fullSearch={fullSearch}
+        onFullSearchChange={setFullSearch}
+      />
 
       <DtinDetailDialog item={selected} onClose={() => setSelected(null)} />
     </div>
