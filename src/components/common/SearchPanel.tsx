@@ -22,7 +22,7 @@ export default function SearchPanel({
   onSearch,
   detailSearchTitle,
   keyword,
-  onKeywordChange
+  onKeywordChange,
 }: Props) {
   const [detailOpen, setDetailOpen] = useState<boolean>(false)
 
@@ -35,8 +35,14 @@ export default function SearchPanel({
       }}
     >
       <div className="mb-4 grid grid-cols-4 gap-4">{children}</div>
-      <div className="flex justify-between gap-2">  
-        {keywordPlaceholder && <Input value={keyword} placeholder={keywordPlaceholder} onChange={(e)=> onKeywordChange?.(e.target.value)}/>}
+      <div className="flex justify-between gap-2">
+        {keywordPlaceholder && (
+          <Input
+            value={keyword}
+            placeholder={keywordPlaceholder}
+            onChange={(e) => onKeywordChange?.(e.target.value)}
+          />
+        )}
         <div className="ml-auto flex gap-1">
           <Button type="button" variant="outline" size="icon" onClick={onReset}>
             <RotateCcw />
