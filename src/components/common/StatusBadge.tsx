@@ -5,11 +5,15 @@ const TONES = {
   green: { box: 'border-emerald-200 bg-emerald-50 text-emerald-700', dot: 'bg-emerald-500' },
   blue: { box: 'border-indigo-200 bg-indigo-50 text-indigo-700', dot: 'bg-indigo-500' },
   amber: { box: 'border-amber-200 bg-amber-50 text-amber-700', dot: 'bg-amber-500' },
+  violet: { box: 'border-violet-200 bg-violet-50 text-violet-700', dot: 'bg-violet-500' },
+  rose: { box: 'border-rose-200 bg-rose-50 text-rose-700', dot: 'bg-rose-500' },
 }
+
+export type StatusTone = keyof typeof TONES
 
 type Props = {
   label: string
-  count: number
+  count?: number
   tone: keyof typeof TONES
 }
 
@@ -18,7 +22,7 @@ export default function StatusBadge({ label, count, tone }: Props) {
 
   return (
     <Badge variant="outline" className={cn('rounded-[5px]', t.box)}>
-      <span className={cn('size-1.5 rounded-full', t.dot)} />
+      <span className={cn('size-1 rounded-full', t.dot)} />
       {label} {count}
     </Badge>
   )
