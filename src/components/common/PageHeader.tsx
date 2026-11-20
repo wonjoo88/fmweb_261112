@@ -46,8 +46,8 @@ export default function PageHeader({
             ))}
           </BreadcrumbList>
         </Breadcrumb>
-        <div className="flex items-center justify-start gap-3">
-          {title && <h1 className="text-lg font-bold">{title}</h1>}
+        <div className="mt-5 flex items-center justify-start gap-3">
+          {title && <h1 className="text-2xl font-bold">{title}</h1>}
           {badge && <div className="flex items-center gap-1.5">{badge}</div>}
         </div>
       </div>
