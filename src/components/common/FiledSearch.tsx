@@ -22,8 +22,8 @@ export default function FiledSearch({ title, option, value, onChange }: Props) {
   const id = useId()
 
   return (
-    <Field className="gap-0">
-      <FieldLabel htmlFor={id} className="text-muted-foreground">
+    <Field className="gap-1">
+      <FieldLabel htmlFor={id} className="text-xs text-muted-foreground">
         {title}
       </FieldLabel>
       <Select value={value} onValueChange={onChange}>

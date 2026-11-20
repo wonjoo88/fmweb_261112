@@ -18,8 +18,8 @@ export default function FieldDatePicker({ title, value, onChange }: Props) {
   const [open, setOpen] = useState<boolean>(false)
 
   return (
-    <Field className="gap-0">
-      <FieldLabel htmlFor={id} className="text-muted-foreground">
+    <Field className="gap-1">
+      <FieldLabel htmlFor={id} className="text-xs text-muted-foreground">
         {title}
       </FieldLabel>
       <Popover open={open} onOpenChange={setOpen}>
