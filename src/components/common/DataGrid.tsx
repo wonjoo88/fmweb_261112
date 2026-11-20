@@ -41,11 +41,6 @@ export default function DataGrid<TData extends RowData>({
           <span className="inline-flex items-center rounded-md bg-indigo-50 px-2 py-0.5 text-xs font-bold text-indigo-700 tabular-nums ring-1 ring-indigo-600/15 ring-inset">
             {data.length}건
           </span>
-          {/* {isFiltered && (
-                    <span className="text-xs text-slate-400">
-                        (필터 적용됨 · 전체 111건 중)
-                    </span>
-                    )} */}
         </div>
 
         <div className="flex gap-2">
