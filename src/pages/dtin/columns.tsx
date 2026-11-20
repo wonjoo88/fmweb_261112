@@ -4,6 +4,7 @@ import type { gridFeatures } from '@/lib/grid'
 import type { DtinItem } from '@/types/dtin'
 import { createColumnHelper } from '@tanstack/react-table'
 import { DTIN_STATUS } from './status'
+import { CountryFlag } from '@/components/common/CountryFlag'
 
 const col = createColumnHelper<typeof gridFeatures, DtinItem>()
 
@@ -25,6 +26,10 @@ export const dtinColumns = col.columns([
   }),
   col.accessor('cntyCd', {
     header: '국가',
+    cell: (info) => {
+      const c = info.getValue()
+      return c ? <CountryFlag code={c} /> : '-'
+    },
   }),
   col.accessor('wmsLinkName', {
     header: 'WMS LINK',
