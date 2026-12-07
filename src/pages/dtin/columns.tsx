@@ -1,13 +1,24 @@
 import CopyCell from '@/components/common/CopyCell'
-import StatusBadge from '@/components/common/StatusBadge'
+import type { StatusTone } from '@/components/common/StatusBadge'
 import type { gridFeatures } from '@/lib/grid'
-import type { DtinItem } from '@/types/dtin'
+import type { DtinItem, DtinStatus } from '@/types/dtin'
 import { createColumnHelper } from '@tanstack/react-table'
-import { DTIN_STATUS } from './status'
 import { CountryFlag } from '@/components/common/CountryFlag'
 import { formatDateTime } from '@/lib/format'
 
 const col = createColumnHelper<typeof gridFeatures, DtinItem>()
+
+
+
+const STATUS: Record<DtinStatus, { label: string; tone: StatusTone }> = {
+  PLAN:      { label: '입고예정', tone: 'gray' },
+  STANDBY:   { label: '대기',     tone: 'amber' },
+  WORK:      { label: '작업중',   tone: 'blue' },
+  COMPLETED: { label: '입고완료', tone: 'green' },
+  CANCELED:  { label: '취소',   tone: 'violet' },
+  UNKNOW:    { label: '알수없음', tone: 'gray' },
+}
+
 
 export const dtinColumns = col.columns([
   col.accessor('ganNo', {
@@ -20,10 +31,6 @@ export const dtinColumns = col.columns([
   }),
   col.accessor('status', {
     header: '입고상태',
-    cell: (info) => {
-      const s = DTIN_STATUS[info.getValue()]
-      return <StatusBadge label={s.label} tone={s.tone} />
-    },
   }),
   col.accessor('cntyCd', {
     header: '국가',
