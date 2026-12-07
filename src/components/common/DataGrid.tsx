@@ -85,6 +85,7 @@ export default function DataGrid<TData extends RowData>({
           </Button>
         </div>
       </div>
+
       <Table>
         <TableHeader>
           {table.getHeaderGroups().map((hg) => (
@@ -97,6 +98,8 @@ export default function DataGrid<TData extends RowData>({
             </TableRow>
           ))}
         </TableHeader>
+
+
         <TableBody>
           {table.getRowModel().rows.map((row) => (
             <TableRow
@@ -112,6 +115,7 @@ export default function DataGrid<TData extends RowData>({
             </TableRow>
           ))}
         </TableBody>
+        
       </Table>
     </div>
   )
